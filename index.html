@@ -76,12 +76,6 @@
                     </div>
                 </a>
 
-                <!-- الوسط/المباشر: روابط التنقل ظاهرة مباشرة على الهاتف والشاشات الكبيرة -->
-                <nav class="flex items-center gap-3 sm:gap-8 text-xs sm:text-sm font-bold text-charcoal/80">
-                    <a href="#services" class="hover:text-maroon transition-colors whitespace-nowrap">خدماتنا</a>
-                    <a href="#contact" class="hover:text-maroon transition-colors whitespace-nowrap">اتصل بنا</a>
-                </nav>
-
                 <!-- اليسار: زر عنابي -->
                 <div class="flex items-center shrink-0">
                     <a href="#order" class="inline-flex items-center justify-center bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition-all whitespace-nowrap">
@@ -196,6 +190,25 @@
 
             <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gold/30 shadow-sm">
                 <form id="order-form" class="space-y-5">
+                    <!-- خيار: أنا (فوق الاسم الكامل) -->
+                    <div>
+                        <span class="block text-sm font-bold text-charcoal mb-2">أنا</span>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="user_type" value="تاجر / صاحب محل" required class="peer sr-only">
+                                <div class="w-full text-center py-3 px-4 rounded-xl border border-gold/35 bg-ivory text-sm font-bold text-charcoal peer-checked:bg-maroon peer-checked:text-white peer-checked:border-maroon transition-all">
+                                    تاجر / صاحب محل
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="user_type" value="زبون" required class="peer sr-only">
+                                <div class="w-full text-center py-3 px-4 rounded-xl border border-gold/35 bg-ivory text-sm font-bold text-charcoal peer-checked:bg-maroon peer-checked:text-white peer-checked:border-maroon transition-all">
+                                    زبون
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
                             <label for="full-name" class="block text-sm font-bold text-charcoal mb-2">الاسم الكامل</label>
@@ -222,6 +235,37 @@
                         </div>
                     </div>
 
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="item-desc" class="block text-sm font-bold text-charcoal mb-2">شنو عندك</label>
+                            <input type="text" id="item-desc" required placeholder="مثال: عندي ثلاجة أنقلها للمصلح"
+                                class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <span class="block text-sm font-bold text-charcoal mb-2">قابل للكسر</span>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="fragile" value="نعم" required class="peer sr-only">
+                                    <div class="w-full text-center py-3 px-4 rounded-xl border border-gold/35 bg-ivory text-sm font-bold text-charcoal peer-checked:bg-maroon peer-checked:text-white peer-checked:border-maroon transition-all">
+                                        نعم
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="fragile" value="لا" required class="peer sr-only">
+                                    <div class="w-full text-center py-3 px-4 rounded-xl border border-gold/35 bg-ivory text-sm font-bold text-charcoal peer-checked:bg-maroon peer-checked:text-white peer-checked:border-maroon transition-all">
+                                        لا
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="pickup-time" class="block text-sm font-bold text-charcoal mb-2">وقت الاستلام</label>
+                        <input type="text" id="pickup-time" required placeholder="مثال: ساعة 3 العصر"
+                            class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm transition-colors">
+                    </div>
+
                     <div>
                         <label for="notes" class="block text-sm font-bold text-charcoal mb-2">ملاحظات وتفاصيل الشحنة</label>
                         <textarea id="notes" rows="4" placeholder="اذكر نوع البضاعة أو حجمها أو أي ملاحظات إضافية للمندوب..."
@@ -242,11 +286,11 @@
     <footer id="contact" class="bg-white border-t border-gold/25 py-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
-                <!-- الحقوق -->
-                <div>
-                    <p class="font-bold text-charcoal">جميع الحقوق محفوظة © توصيل ستوته</p>
-                    <p class="text-xs text-gold font-semibold">سرعة • أمان • ثقة</p>
-                </div>
+                <!-- رقم الاتصال (مكان الحقوق سابقاً) -->
+                <a href="tel:+9647721979982" dir="ltr" class="inline-flex items-center gap-2 font-bold text-maroon hover:text-maroon-dark bg-ivory border border-gold/35 px-4 py-2 rounded-xl transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>+964 772 197 9982</span>
+                </a>
 
                 <!-- روابط سريعة -->
                 <div class="flex items-center gap-6 font-semibold text-charcoal/75">
@@ -255,11 +299,10 @@
                     <a href="#order" class="hover:text-maroon transition-colors">طلب مندوب</a>
                 </div>
 
-                <!-- رقم تواصل تجريبي -->
-                <a href="tel:+9647700000000" dir="ltr" class="inline-flex items-center gap-2 font-bold text-maroon hover:text-maroon-dark bg-ivory border border-gold/35 px-4 py-2 rounded-xl transition-colors">
-                    <i data-lucide="phone" class="w-4 h-4"></i>
-                    <span>+964 770 000 0000</span>
-                </a>
+                <!-- الحقوق (مكان الاتصال سابقاً) -->
+                <div class="text-center md:text-left">
+                    <p class="font-bold text-charcoal">جميع الحقوق محفوظة © توصيل ستوته</p>
+                </div>
             </div>
         </div>
     </footer>
@@ -271,8 +314,17 @@
                 <i data-lucide="check" class="w-8 h-8"></i>
             </div>
             <h3 class="text-xl font-extrabold text-charcoal mb-2">تم إرسال طلبك بنجاح!</h3>
+            <div class="bg-ivory border border-gold/35 rounded-2xl px-4 py-2.5 mb-4 flex items-center justify-between gap-2">
+                <div class="text-right">
+                    <span class="block text-[11px] font-semibold text-charcoal/60">رقم الطلب</span>
+                    <strong id="order-number-display" dir="ltr" class="text-sm font-extrabold text-maroon">ST-000000-0000</strong>
+                </div>
+                <button type="button" id="copy-order-btn" class="text-xs font-bold text-maroon hover:text-maroon-dark bg-white border border-gold/35 px-3 py-1.5 rounded-xl transition-colors">
+                    نسخ
+                </button>
+            </div>
             <p class="text-charcoal/70 text-sm leading-relaxed mb-6">
-                شكراً لاختيارك <strong>توصيل ستوته</strong>. سيتواصل معك مندوبنا خلال دقائق لتأكيد التفاصيل والاستلام.
+                شكراً لاختيارك <strong>توصيل ستوته</strong>. تم تجهيز رسالتك على واتساب وسيتواصل معك مندوبنا لتأكيد التفاصيل والاستلام.
             </p>
             <button type="button" id="close-modal-btn" class="w-full bg-maroon hover:bg-maroon-dark text-white font-bold py-3 rounded-xl transition-colors">
                 حسناً
@@ -305,16 +357,72 @@
             });
         });
 
-        // معالجة إرسال نموذج طلب المندوب بدون إعادة تحميل الصفحة
+        // توليد رقم طلب تلقائي بصيغة ST-YYMMDD-XXXX
+        function generateOrderNumber() {
+            const now = new Date();
+            const yy = String(now.getFullYear()).slice(-2);
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const randomPart = Math.floor(1000 + Math.random() * 9000);
+            return `ST-${yy}${mm}${dd}-${randomPart}`;
+        }
+
+        // معالجة إرسال نموذج طلب المندوب وإرسال الرسالة إلى واتساب
+        const WHATSAPP_NUMBER = '9647721979982';
         const orderForm = document.getElementById('order-form');
         const confirmModal = document.getElementById('confirm-modal');
         const closeModalBtn = document.getElementById('close-modal-btn');
+        const orderNumberDisplay = document.getElementById('order-number-display');
+        const copyOrderBtn = document.getElementById('copy-order-btn');
+        let latestOrderNumber = '';
 
         orderForm.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            const orderNumber = generateOrderNumber();
+            latestOrderNumber = orderNumber;
+            const userType = orderForm.querySelector('input[name="user_type"]:checked')?.value || '';
+            const fullName = document.getElementById('full-name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const pickup = document.getElementById('pickup').value.trim();
+            const dropoff = document.getElementById('dropoff').value.trim();
+            const itemDesc = document.getElementById('item-desc').value.trim();
+            const fragile = orderForm.querySelector('input[name="fragile"]:checked')?.value || '';
+            const pickupTime = document.getElementById('pickup-time').value.trim();
+            const notes = document.getElementById('notes').value.trim() || 'لا توجد ملاحظات';
+
+            const whatsappMessage = [
+                'طلب توصيل جديد - توصيل ستوته',
+                `رقم الطلب: ${orderNumber}`,
+                `أنا: ${userType}`,
+                `الاسم: ${fullName}`,
+                `الهاتف: ${phone}`,
+                `الاستلام: ${pickup}`,
+                `التسليم: ${dropoff}`,
+                `شنو عندك: ${itemDesc}`,
+                `قابل للكسر: ${fragile}`,
+                `وقت الاستلام: ${pickupTime}`,
+                `الملاحظات: ${notes}`
+            ].join('\n');
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+            orderNumberDisplay.textContent = orderNumber;
+            copyOrderBtn.textContent = 'نسخ';
             orderForm.reset();
             confirmModal.classList.remove('hidden');
             confirmModal.classList.add('flex');
+        });
+
+        copyOrderBtn.addEventListener('click', async () => {
+            if (!latestOrderNumber) return;
+            try {
+                await navigator.clipboard.writeText(latestOrderNumber);
+                copyOrderBtn.textContent = 'تم النسخ';
+            } catch {
+                copyOrderBtn.textContent = latestOrderNumber;
+            }
         });
 
         function closeConfirmModal() {
