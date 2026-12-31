@@ -67,38 +67,28 @@
     <!-- 1. الشريط العلوي (Header) -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center h-20 gap-3">
                 <!-- اليمين: الاسم والعبارة (بدون لوكو) -->
-                <a href="#home" class="flex items-center group">
+                <a href="#home" class="flex items-center group shrink-0">
                     <div class="leading-tight">
-                        <span class="block text-lg font-extrabold text-charcoal group-hover:text-maroon transition-colors">توصيل ستوته</span>
-                        <span class="block text-[11px] font-semibold text-maroon tracking-wide">سرعة • أمان • ثقة</span>
+                        <span class="block text-base sm:text-lg font-extrabold text-charcoal group-hover:text-maroon transition-colors">توصيل ستوته</span>
+                        <span class="block text-[10px] sm:text-[11px] font-semibold text-maroon tracking-wide">سرعة • أمان • ثقة</span>
                     </div>
                 </a>
 
-                <!-- الوسط: روابط التنقل البسيطة -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-charcoal/80">
-                    <a href="#services" class="hover:text-maroon transition-colors">خدماتنا</a>
-                    <a href="#contact" class="hover:text-maroon transition-colors">اتصل بنا</a>
+                <!-- الوسط/المباشر: روابط التنقل ظاهرة مباشرة على الهاتف والشاشات الكبيرة -->
+                <nav class="flex items-center gap-3 sm:gap-8 text-xs sm:text-sm font-bold text-charcoal/80">
+                    <a href="#services" class="hover:text-maroon transition-colors whitespace-nowrap">خدماتنا</a>
+                    <a href="#contact" class="hover:text-maroon transition-colors whitespace-nowrap">اتصل بنا</a>
                 </nav>
 
-                <!-- اليسار: زر عنابي + زر قائمة الهاتف -->
-                <div class="flex items-center gap-2">
-                    <a href="#order" class="hidden sm:inline-flex items-center justify-center bg-maroon hover:bg-maroon-dark text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                <!-- اليسار: زر عنابي -->
+                <div class="flex items-center shrink-0">
+                    <a href="#order" class="inline-flex items-center justify-center bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition-all whitespace-nowrap">
                         طلب مندوب الآن
                     </a>
-                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-ivory border border-gold/30" aria-label="القائمة">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
                 </div>
             </div>
-        </div>
-
-        <!-- قائمة الهاتف المنسدلة -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gold/20 px-4 py-4 space-y-2 shadow-md">
-            <a href="#services" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-charcoal hover:bg-ivory hover:text-maroon">خدماتنا</a>
-            <a href="#contact" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-charcoal hover:bg-ivory hover:text-maroon">اتصل بنا</a>
-            <a href="#order" class="block px-4 py-3 rounded-xl text-sm font-bold text-center bg-maroon text-white mt-2">طلب مندوب الآن</a>
         </div>
     </header>
 
@@ -313,16 +303,6 @@
                     img.src = fallbackLogoSvg;
                 }
             });
-        });
-
-        // التحكم بقائمة الهاتف المنسدلة
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
         // معالجة إرسال نموذج طلب المندوب بدون إعادة تحميل الصفحة
