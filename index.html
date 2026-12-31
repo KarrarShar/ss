@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توصيل ستوته | سرعة • أمان • ثقة</title>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F6',
+                        maroon: {
+                            DEFAULT: '#6E1E1E',
+                            dark: '#571616',
+                            light: '#8B2C2C',
+                        },
+                        charcoal: '#1A1A1A',
+                        gold: {
+                            DEFAULT: '#B5935A',
+                            light: '#D4BC91',
+                            soft: 'rgba(181, 147, 90, 0.25)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF8F6;
+            color: #1A1A1A;
+            scroll-behavior: smooth;
+        }
+        /* تأثير ناعم للبطاقات */
+        .service-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(110, 30, 30, 0.12);
+            border-color: rgba(181, 147, 90, 0.55);
+        }
+        /* فاصل ذهبي قصير */
+        .gold-divider {
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #B5935A, transparent);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal antialiased overflow-x-hidden">
+
+    <!-- 1. الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- اليمين: الشعار الرسمي + الاسم والعبارة -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-white border border-gold/50 p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
+                        <img class="site-logo w-full h-full object-contain scale-[1.55] rounded-full" src="IMG_20261231_093736_933_2.webp" alt="شعار توصيل ستوته">
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg font-extrabold text-charcoal group-hover:text-maroon transition-colors">توصيل ستوته</span>
+                        <span class="block text-[11px] font-semibold text-gold tracking-wide">سرعة • أمان • ثقة</span>
+                    </div>
+                </a>
+
+                <!-- الوسط: روابط التنقل البسيطة -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-charcoal/80">
+                    <a href="#home" class="hover:text-maroon transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-maroon transition-colors">خدماتنا</a>
+                    <a href="#order" class="hover:text-maroon transition-colors">طلب مندوب</a>
+                    <a href="#contact" class="hover:text-maroon transition-colors">اتصل بنا</a>
+                </nav>
+
+                <!-- اليسار: زر عنابي + زر قائمة الهاتف -->
+                <div class="flex items-center gap-2">
+                    <a href="#order" class="hidden sm:inline-flex items-center justify-center bg-maroon hover:bg-maroon-dark text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all">
+                        طلب مندوب الآن
+                    </a>
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-ivory border border-gold/30" aria-label="القائمة">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الهاتف المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gold/20 px-4 py-4 space-y-2 shadow-md">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-charcoal hover:bg-ivory hover:text-maroon">الرئيسية</a>
+            <a href="#services" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-charcoal hover:bg-ivory hover:text-maroon">خدماتنا</a>
+            <a href="#order" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-charcoal hover:bg-ivory hover:text-maroon">طلب مندوب</a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-charcoal hover:bg-ivory hover:text-maroon">اتصل بنا</a>
+            <a href="#order" class="block px-4 py-3 rounded-xl text-sm font-bold text-center bg-maroon text-white mt-2">طلب مندوب الآن</a>
+        </div>
+    </header>
+
+    <!-- 2. القسم الرئيسي (Hero Section) -->
+    <section id="home" class="py-14 sm:py-20 lg:py-24 border-b border-gold/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- عمود النص -->
+                <div class="text-center md:text-right order-2 md:order-1">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/40 text-maroon text-xs font-bold shadow-sm mb-5">
+                        <span class="w-2 h-2 rounded-full bg-maroon"></span>
+                        سرعة • أمان • ثقة
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-charcoal leading-tight">
+                        توصيل ستوته
+                    </h1>
+                    <h2 class="text-lg sm:text-xl font-bold text-maroon mt-4 leading-relaxed">
+                        أسرع وأسهل خدمة توصيل ونقل بضائع بالستوته في العراق
+                    </h2>
+                    <p class="text-charcoal/70 text-sm sm:text-base mt-4 leading-relaxed max-w-lg mx-auto md:mx-0">
+                        نوفر لك خدمة نقل وتوصيل موثوقة لجميع طلباتك وبضائعك ومشترياتك بسرعة وأمان تام وبخطوات بسيطة ومريحة.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <a href="#order" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-dark text-white font-bold px-8 py-3.5 rounded-xl shadow-md transition-all">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>اطلب مندوبك الآن</span>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-maroon hover:text-maroon-dark font-bold px-6 py-3.5 rounded-xl border border-gold/45 bg-white hover:bg-ivory transition-all">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>تواصل معنا</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- عمود الشعار (اللوكو) -->
+                <div class="flex flex-col items-center justify-center order-1 md:order-2">
+                    <div class="relative">
+                        <!-- إطار دائري ناعم بظل خفيف وحدود ذهبية رفيعة -->
+                        <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-white border-2 border-gold/50 shadow-xl p-2 flex items-center justify-center overflow-hidden">
+                            <img class="site-logo w-full h-full object-contain scale-[1.55] rounded-full" src="IMG_20261231_093736_933_2.webp" alt="شعار توصيل ستوته">
+                        </div>
+                    </div>
+                    <p class="mt-5 text-sm font-bold text-gold tracking-widest">سرعة • أمان • ثقة</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم خدماتنا (Services) -->
+    <section id="services" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">خدماتنا</h2>
+                <div class="gold-divider mx-auto mt-3"></div>
+                <p class="text-charcoal/65 mt-3 text-sm sm:text-base">حلول نقل وتوصيل بسيطة وسريعة تلبي احتياجاتك اليومية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- بطاقة 1 -->
+                <div class="service-card bg-white p-7 rounded-2xl border border-gold/25 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-ivory border border-gold/30 text-maroon flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-charcoal mb-2.5">توصيل الطلبات السريعة</h3>
+                    <p class="text-charcoal/65 text-sm leading-relaxed">
+                        نوصل طلباتك ومستلزماتك الشخصية بأسرع وقت داخل المدينة مع حرص كامل على سلامة الشحنة.
+                    </p>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div class="service-card bg-white p-7 rounded-2xl border border-gold/25 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-ivory border border-gold/30 text-maroon flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="package" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-charcoal mb-2.5">نقل البضائع والمشتريات</h3>
+                    <p class="text-charcoal/65 text-sm leading-relaxed">
+                        نقل البضائع والأغراض المنزلية والمشتريات بسهولة تامة عبر ستوتات مجهزة وآمنة.
+                    </p>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div class="service-card bg-white p-7 rounded-2xl border border-gold/25 shadow-sm text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-ivory border border-gold/30 text-maroon flex items-center justify-center mx-auto mb-5">
+                        <i data-lucide="store" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-charcoal mb-2.5">خدمات المتاجر والمشاريع</h3>
+                    <p class="text-charcoal/65 text-sm leading-relaxed">
+                        شراكة موثوقة لأصحاب المحلات والمشاريع الصغيرة لتوصيل طلبات زبائنهم بانتظام ودقة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم طلب مندوب (Order Form) -->
+    <section id="order" class="py-16 sm:py-20 bg-white/60 border-t border-gold/20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">طلب مندوب</h2>
+                <div class="gold-divider mx-auto mt-3"></div>
+                <p class="text-charcoal/65 mt-3 text-sm sm:text-base">املأ البيانات التالية وسيتواصل معك أقرب مندوب لتأكيد التوصيل</p>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gold/30 shadow-sm">
+                <form id="order-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="full-name" class="block text-sm font-bold text-charcoal mb-2">الاسم الكامل</label>
+                            <input type="text" id="full-name" required placeholder="مثال: علي حسين"
+                                class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-bold text-charcoal mb-2">رقم الهاتف</label>
+                            <input type="tel" id="phone" required placeholder="0770 000 0000" dir="ltr"
+                                class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm text-right transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="pickup" class="block text-sm font-bold text-charcoal mb-2">عنوان الاستلام</label>
+                            <input type="text" id="pickup" required placeholder="المنطقة / الشارع / أقرب نقطة دالة"
+                                class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm transition-colors">
+                        </div>
+                        <div>
+                            <label for="dropoff" class="block text-sm font-bold text-charcoal mb-2">عنوان التسليم</label>
+                            <input type="text" id="dropoff" required placeholder="المنطقة / الشارع / أقرب نقطة دالة"
+                                class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="notes" class="block text-sm font-bold text-charcoal mb-2">ملاحظات وتفاصيل الشحنة</label>
+                        <textarea id="notes" rows="4" placeholder="اذكر نوع البضاعة أو حجمها أو أي ملاحظات إضافية للمندوب..."
+                            class="w-full px-4 py-3 rounded-xl border border-gold/35 bg-ivory focus:bg-white focus:border-maroon outline-none text-sm resize-none transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-maroon hover:bg-maroon-dark text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm sm:text-base flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>إرسال طلب التوصيل</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. التذييل (Footer) -->
+    <footer id="contact" class="bg-white border-t border-gold/25 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+                <!-- الشعار المصغر + الحقوق -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white border border-gold/45 p-0.5 flex items-center justify-center overflow-hidden">
+                        <img class="site-logo w-full h-full object-contain scale-[1.55] rounded-full" src="IMG_20261231_093736_933_2.webp" alt="شعار توصيل ستوته">
+                    </div>
+                    <div>
+                        <p class="font-bold text-charcoal">جميع الحقوق محفوظة © توصيل ستوته</p>
+                        <p class="text-xs text-gold font-semibold">سرعة • أمان • ثقة</p>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="flex items-center gap-6 font-semibold text-charcoal/75">
+                    <a href="#home" class="hover:text-maroon transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-maroon transition-colors">خدماتنا</a>
+                    <a href="#order" class="hover:text-maroon transition-colors">طلب مندوب</a>
+                </div>
+
+                <!-- رقم تواصل تجريبي -->
+                <a href="tel:+9647700000000" dir="ltr" class="inline-flex items-center gap-2 font-bold text-maroon hover:text-maroon-dark bg-ivory border border-gold/35 px-4 py-2 rounded-xl transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    <span>+964 770 000 0000</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة رسالة تأكيد تفاعلية لطيفة (بدون alert) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl p-7 max-w-sm w-full text-center border border-gold/40 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-ivory border border-gold/40 text-maroon flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-charcoal mb-2">تم إرسال طلبك بنجاح!</h3>
+            <p class="text-charcoal/70 text-sm leading-relaxed mb-6">
+                شكراً لاختيارك <strong>توصيل ستوته</strong>. سيتواصل معك مندوبنا خلال دقائق لتأكيد التفاصيل والاستلام.
+            </p>
+            <button type="button" id="close-modal-btn" class="w-full bg-maroon hover:bg-maroon-dark text-white font-bold py-3 rounded-xl transition-colors">
+                حسناً
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        // شعار SVG احتياطي نظيف يحمل اسم "توصيل ستوته" في حال عدم العثور على ملف الصورة
+        const fallbackLogoSvg = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+                <circle cx="120" cy="120" r="114" fill="#FAF8F6" stroke="#B5935A" stroke-width="5"/>
+                <circle cx="120" cy="120" r="102" fill="none" stroke="#6E1E1E" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="120" y="102" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="30" font-weight="800" fill="#6E1E1E">توصيل</text>
+                <text x="120" y="142" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="34" font-weight="800" fill="#1A1A1A">ستوته</text>
+                <line x1="72" y1="158" x2="168" y2="158" stroke="#B5935A" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="120" y="180" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="13" font-weight="700" fill="#B5935A">سرعة • أمان • ثقة</text>
+            </svg>
+        `)}`;
+
+        // تطبيق الشعار الاحتياطي عند فشل تحميل الصورة
+        document.querySelectorAll('.site-logo').forEach(img => {
+            img.addEventListener('error', () => {
+                if (img.src !== fallbackLogoSvg) {
+                    img.src = fallbackLogoSvg;
+                }
+            });
+        });
+
+        // التحكم بقائمة الهاتف المنسدلة
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // معالجة إرسال نموذج طلب المندوب بدون إعادة تحميل الصفحة
+        const orderForm = document.getElementById('order-form');
+        const confirmModal = document.getElementById('confirm-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            orderForm.reset();
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        });
+
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeConfirmModal);
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) {
+                closeConfirmModal();
+            }
+        });
+    </script>
+</body>
+</html>
